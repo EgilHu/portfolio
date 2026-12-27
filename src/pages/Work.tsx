@@ -6,6 +6,7 @@ import { positions, profile, statusMeta, works, type WorkItem } from '@/data/con
 const caseStudyLinks: Record<string, string> = {
   sap: '/work/sap',
   'just-dance-party': 'https://jdm.qq.com/',
+  'the-last-play': '/work/the-last-play',
 }
 
 function WorkCard({ item }: { item: WorkItem }) {

@@ -10,7 +10,7 @@ import {
   type CarouselApi,
 } from '@/components/ui/carousel'
 import {
-  sapCaseStudy as cs,
+  type CaseStudy,
   type CaseStudyBlock,
   type CaseStudyImage,
 } from '@/data/content'
@@ -24,23 +24,24 @@ interface NavEntry {
 }
 
 /** Two-level nav: sections + their subheadings */
-const navItems: NavEntry[] = cs.sections.map((s) => ({
-  id: slugify(s.heading),
-  label: s.heading,
-  children: s.blocks
-    .filter((b): b is Extract<CaseStudyBlock, { type: 'subheading' }> => b.type === 'subheading')
-    .map((b) => ({ id: `${slugify(s.heading)}-${slugify(b.text)}`, label: b.text })),
-}))
-
-const allNavIds = navItems.flatMap((s) => [s.id, ...s.children.map((c) => c.id)])
+function buildNav(cs: CaseStudy): NavEntry[] {
+  return cs.sections.map((s) => ({
+    id: slugify(s.heading),
+    label: s.heading,
+    children: s.blocks
+      .filter((b): b is Extract<CaseStudyBlock, { type: 'subheading' }> => b.type === 'subheading')
+      .map((b) => ({ id: `${slugify(s.heading)}-${slugify(b.text)}`, label: b.text })),
+  }))
+}
 
 function jumpTo(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
 /** Left rail navigator — tracks scroll position, jumps to sections */
-function SideNav() {
+function SideNav({ navItems }: { navItems: NavEntry[] }) {
   const [active, setActive] = useState<string>(navItems[0]?.id ?? '')
+  const allNavIds = navItems.flatMap((s) => [s.id, ...s.children.map((c) => c.id)])
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -151,7 +152,9 @@ function ImageCarousel({
           {slides.map((group) => (
             <CarouselItem key={group[0].src}>
               <div
-                className={`grid gap-4 ${perSlide > 1 ? 'grid-cols-2' : 'grid-cols-1'}`}
+                className={`grid gap-4 ${
+                  perSlide > 2 ? 'grid-cols-3' : perSlide > 1 ? 'grid-cols-2' : 'grid-cols-1'
+                }`}
               >
                 {group.map((img) => (
                   <img
@@ -557,16 +560,30 @@ function Block({
         </div>
       )
 
+    case 'video':
+      return (
+        <div className="aspect-video w-full overflow-hidden rounded-lg bg-secondary">
+          <iframe
+            src={block.embedUrl}
+            title={block.title ?? 'Video'}
+            className="size-full"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+          />
+        </div>
+      )
+
     case 'note':
       return <p className="text-sm text-muted-foreground/80">{block.text}</p>
   }
 }
 
-export default function SapCaseStudy() {
+export default function CaseStudyPage({ cs }: { cs: CaseStudy }) {
+  const navItems = buildNav(cs)
   return (
     <div className="mx-auto max-w-[88rem] px-5 md:px-10">
       <div className="lg:flex lg:gap-10">
-        <SideNav />
+        <SideNav navItems={navItems} />
 
         <div className="min-w-0 flex-1">
           {/* Back navigation */}

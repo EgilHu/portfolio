@@ -26,6 +26,40 @@ import scenarioCustomerService from '@/assets/sap/scenario-customer-service.png'
 import justDancePartyCover from '@/assets/works/just-dance-party.jpg'
 import stellarSynthesizerCover from '@/assets/works/stellar-synthesizer.jpg'
 import theLastPlayCover from '@/assets/works/the-last-play.jpg'
+import lpHero from '@/assets/lastplay/hero.jpg'
+import lpInspiration from '@/assets/lastplay/inspiration.jpg'
+import lpCaseRef from '@/assets/lastplay/case-ref.png'
+import lpNarrativeTypes from '@/assets/lastplay/narrative-types.png'
+import lpNarrativeStructure from '@/assets/lastplay/narrative-structure.png'
+import lpNarrativeVr from '@/assets/lastplay/narrative-vr.png'
+import lpSceneDesert from '@/assets/lastplay/scene-desert.jpg'
+import lpSceneVolcano from '@/assets/lastplay/scene-volcano.jpg'
+import lpSceneOcean from '@/assets/lastplay/scene-ocean.jpg'
+import lpSceneMemory from '@/assets/lastplay/scene-memory.jpg'
+import lpFlowDesert from '@/assets/lastplay/flow-desert.png'
+import lpFlowVolcano from '@/assets/lastplay/flow-volcano.png'
+import lpFlowOcean from '@/assets/lastplay/flow-ocean.png'
+import lpVrWingsuit from '@/assets/lastplay/vr-wingsuit.png'
+import lpVrClimbing from '@/assets/lastplay/vr-climbing.png'
+import lpVrSwim from '@/assets/lastplay/vr-swim.png'
+import lpMr1 from '@/assets/lastplay/mr-1.jpg'
+import lpMr2 from '@/assets/lastplay/mr-2.jpg'
+import lpTechTransition from '@/assets/lastplay/tech-transition.png'
+import lpInstall1 from '@/assets/lastplay/install-1.jpg'
+import lpInstall2 from '@/assets/lastplay/install-2.jpg'
+import lpExhibitP1 from '@/assets/lastplay/exhibit-p1.jpg'
+import lpExhibitP2 from '@/assets/lastplay/exhibit-p2.jpg'
+import lpExhibitP3 from '@/assets/lastplay/exhibit-p3.jpg'
+import lpExhibit1 from '@/assets/lastplay/exhibit-1.jpg'
+import lpExhibit2 from '@/assets/lastplay/exhibit-2.jpg'
+import lpExhibit3 from '@/assets/lastplay/exhibit-3.jpg'
+import lpExhibit4 from '@/assets/lastplay/exhibit-4.jpg'
+import lpExhibit5 from '@/assets/lastplay/exhibit-5.jpg'
+import lpExhibit6 from '@/assets/lastplay/exhibit-6.jpg'
+import lpExhibit7 from '@/assets/lastplay/exhibit-7.jpg'
+import lpExhibit8 from '@/assets/lastplay/exhibit-8.jpg'
+import lpExhibit9 from '@/assets/lastplay/exhibit-9.jpg'
+import lpExhibit10 from '@/assets/lastplay/exhibit-10.jpg'
 
 export const profile = {
   name: 'Qingxi',
@@ -183,6 +217,7 @@ export type CaseStudyBlock =
   | { type: 'scenarios'; items: { label: string; image: CaseStudyImage }[] }
   | { type: 'personas'; description?: string; items: Persona[] }
   | { type: 'table'; header: string[]; rows: string[][] }
+  | { type: 'video'; embedUrl: string; title?: string }
   | { type: 'note'; text: string }
 
 export interface CaseStudySection {
@@ -533,6 +568,301 @@ export const sapCaseStudy: CaseStudy = {
           items: [{ src: sapStage2, alt: 'Store Manager POC — Joule integration screens' }],
         },
         { type: 'note', text: confidentialityNote },
+      ],
+    },
+  ],
+}
+
+/** THE LAST PLAY case study — mirrors the Framer page, images included */
+export const theLastPlayCaseStudy: CaseStudy = {
+  slug: 'the-last-play',
+  title: 'THE LAST PLAY',
+  status: 'Exhibited',
+  tags: ['MR + VR', 'Interactive Film', 'Game'],
+  intro:
+    'THE LAST PLAY is an XR interactive film that blends VR, MR, and physical space to construct a speculative journey into virtual death design. Set in a future where the act of dying is engineered and consumed as immersive entertainment, the audience enters a neural interface left by a "death experience designer," uncovering fragmented memories and confronting existential choices. When death becomes repeatable, do we forget how to truly live?',
+  meta: [
+    { label: 'Team', value: 'Team of 4' },
+    { label: 'My Role', value: 'Narrative · Gameplay · Tech Art' },
+    { label: 'Engine', value: 'Unity · XR Interaction Toolkit' },
+    { label: 'Exhibited', value: 'Ars Electronica 2025' },
+  ],
+  heroImage: { src: lpHero, alt: 'A visitor experiencing THE LAST PLAY in VR at the exhibition' },
+  sections: [
+    {
+      heading: 'Overview',
+      blocks: [
+        { type: 'subheading', text: 'Awards' },
+        {
+          type: 'cards',
+          items: [
+            { lead: 'ARS ELECTRONICA 2025', text: 'Invited exhibition — Linz, Austria.' },
+            { lead: 'ONLY Indie Game Festival 2025', text: 'Invited — Beijing, China.' },
+            { lead: 'MUSE Design Award 2025', text: 'Silver Award — United States.' },
+            {
+              lead: '"Meta-Creation Future" Metaverse Design Innovation Competition',
+              text: 'Extraordinary Innovation Fund (top 0.8%) — Shanghai, China.',
+            },
+            {
+              lead: '"Guoqing Cup" University Art & Design Exhibition 2025',
+              text: 'First Prize, Student Category — China.',
+            },
+          ],
+        },
+        { type: 'subheading', text: 'Team' },
+        {
+          type: 'bullets',
+          plain: true,
+          items: [
+            { lead: 'Chenfei Liu', text: 'Scene Artist & Narrative Designer' },
+            { lead: 'Junyi Wu', text: 'Gameplay Programmer & Technical Artist' },
+            { lead: 'Chenhui Zhu', text: 'Engine Programmer & Gameplay Programmer' },
+          ],
+        },
+        { type: 'subheading', text: 'My Contributions' },
+        {
+          type: 'cards',
+          items: [
+            { lead: 'Research & Narrative', text: 'Co-led research and narrative design.' },
+            { lead: 'MR Interaction', text: 'Developed the MR interaction systems.' },
+            { lead: 'Technical Art', text: 'Responsible for technical art and timeline.' },
+            { lead: 'Physical Installation', text: 'Developed the physical installation.' },
+          ],
+        },
+      ],
+    },
+    {
+      heading: 'Trailer',
+      blocks: [
+        {
+          type: 'video',
+          embedUrl:
+            'https://www.youtube.com/embed/rZ4kyS_iKsw?iv_load_policy=3&rel=0&modestbranding=1&playsinline=1',
+          title: 'THE LAST PLAY trailer',
+        },
+      ],
+    },
+    {
+      heading: 'Inspiration',
+      blocks: [
+        {
+          type: 'paragraphs',
+          items: [
+            'As four designers from an entertainment background, our team have always paid close attention to how media and storytelling evolve. A casual conversation led us to reflect on two unsettling trends in today\u2019s entertainment landscape:',
+          ],
+        },
+        {
+          type: 'images',
+          items: [
+            { src: lpInspiration, alt: 'Two unsettling trends in today\u2019s entertainment landscape' },
+          ],
+        },
+        {
+          type: 'paragraphs',
+          items: [
+            'This made us wonder: If "more immersive" and "more stimulating" become the default, where does entertainment go from here? Could the ultimate experience — death itself — become something to design, package, and consume?',
+          ],
+        },
+      ],
+    },
+    {
+      heading: 'How to Tell the Story',
+      blocks: [
+        {
+          type: 'paragraphs',
+          items: [
+            'To simulate a future where death is engineered as entertainment, XR — especially VR — emerged as the most fitting medium. It allowed us to create a virtual experience, crafting a layered and deeply immersive narrative.',
+          ],
+        },
+        { type: 'subheading', text: 'Case Study' },
+        {
+          type: 'paragraphs',
+          items: [
+            'In a VR experience, the audience is no longer a passive observer — they require a degree of agency and freedom to actively engage with the story. Ideally, they should be able to embody a specific role and influence the narrative\u2019s direction.',
+            'At the same time, VR introduces expanded narrative dimensions beyond those of traditional media, raising new questions: How can we guide player interaction without breaking immersion? How can we ensure players feel emotionally invested rather than confused? How can we leverage spatial environments to reinforce the narrative? These are all areas we aim to explore further through design and experimentation.',
+          ],
+        },
+        {
+          type: 'images',
+          items: [{ src: lpCaseRef, alt: 'Reference case studies of immersive narrative experiences' }],
+        },
+        { type: 'subheading', text: 'How to Do XR Interactive Narrative' },
+        {
+          type: 'paragraphs',
+          items: [
+            'The interactive narrative primarily adopts a weaving narrative structure, incorporating elements of environmental narrative and branching narrative. (Hamlet on the Holodeck, Murray, 1997)',
+            'The experience unfolds across physical space, MR, and VR layers. The narrative begins as players enter the real environment, shifts between MR and VR through the headset, and ultimately returns to the physical space for its conclusion.',
+          ],
+        },
+        {
+          type: 'flow',
+          steps: ['Physical Space', 'MR', 'VR', 'Physical Space'],
+        },
+        {
+          type: 'images',
+          items: [
+            { src: lpNarrativeTypes, alt: 'Narrative structures — branching, environmental, weaving' },
+            { src: lpNarrativeStructure, alt: 'The weaving narrative structure of THE LAST PLAY' },
+          ],
+        },
+        {
+          type: 'images',
+          items: [{ src: lpNarrativeVr, alt: 'Narrative layers across VR scenes' }],
+        },
+      ],
+    },
+    {
+      heading: 'Story Overview',
+      blocks: [
+        {
+          type: 'paragraphs',
+          items: [
+            'In a future shaped by advanced technology, a global entertainment empire rises — built entirely around one ultimate theme: death. Its signature product is a hyper-immersive VR experience that lets users relive simulated dying moments, captivating audiences worldwide.',
+            'The mastermind behind this empire? Your uncle Matt — a legendary "genius designer" known for crafting terrifyingly realistic death scenarios. But few know the truth: every experience was based on real near-death memories, extracted directly from human neural data.',
+            'As the player, you return to his private quarters and discover a final letter inviting you to access his encrypted personal VR system. Within this hidden world of fragmented memories, you must unravel an unfinished experience — and confront ultimate questions of humanity, mortality, and the ethics of entertainment.',
+          ],
+        },
+      ],
+    },
+    {
+      heading: 'Scene Design',
+      blocks: [
+        { type: 'subheading', text: 'Environment Art & Spatial Flow' },
+        { type: 'subheading', text: 'Desert Wingsuit' },
+        {
+          type: 'images',
+          items: [{ src: lpSceneDesert, alt: 'Desert wingsuit scene' }],
+        },
+        {
+          type: 'images',
+          items: [{ src: lpFlowDesert, alt: 'Desert scene spatial flow' }],
+        },
+        { type: 'subheading', text: 'Volcano Climbing' },
+        {
+          type: 'images',
+          items: [{ src: lpSceneVolcano, alt: 'Volcano climbing scene' }],
+        },
+        {
+          type: 'images',
+          items: [{ src: lpFlowVolcano, alt: 'Volcano scene spatial flow' }],
+        },
+        { type: 'subheading', text: 'Ocean Diving' },
+        {
+          type: 'images',
+          items: [{ src: lpSceneOcean, alt: 'Ocean diving scene' }],
+        },
+        {
+          type: 'images',
+          items: [{ src: lpFlowOcean, alt: 'Ocean scene spatial flow' }],
+        },
+        { type: 'subheading', text: 'Memory Space' },
+        {
+          type: 'images',
+          items: [{ src: lpSceneMemory, alt: 'Memory space scene' }],
+        },
+      ],
+    },
+    {
+      heading: 'Gameplay Design',
+      blocks: [
+        { type: 'subheading', text: 'VR Embodied Interaction' },
+        {
+          type: 'cards',
+          items: [
+            {
+              lead: 'Wingsuit flight',
+              text: 'Hold arms out to simulate wingsuit flight. Tilt your arms to steer: left arm higher to turn right, right arm higher to turn left.',
+            },
+            {
+              lead: 'Climbing',
+              text: 'Press and hold the trigger to grip. Use alternating hand movements to climb realistically.',
+            },
+            {
+              lead: 'Swimming',
+              text: 'Hold the trigger and push the water backward to swim forward. Push the water upward to dive deeper.',
+            },
+          ],
+        },
+        {
+          type: 'images',
+          carousel: true,
+          perSlide: 3,
+          items: [
+            { src: lpVrWingsuit, alt: 'Arm-based steering for wingsuit flight' },
+            { src: lpVrClimbing, alt: 'Trigger-grip climbing interaction' },
+            { src: lpVrSwim, alt: 'Swim-forward interaction' },
+          ],
+        },
+        { type: 'subheading', text: 'MR Space Interaction' },
+        {
+          type: 'paragraphs',
+          items: [
+            'In the MR segment, as players explore freely, they\u2019ll discover that some objects convey narrative elements through environmental storytelling, while others — when interacted with in specific ways — trigger voiceovers or even transition the experience into VR scenes!',
+          ],
+        },
+        {
+          type: 'images',
+          items: [{ src: lpMr1, alt: 'MR space interaction — narrative objects in the room' }],
+        },
+        {
+          type: 'images',
+          items: [{ src: lpMr2, alt: 'MR space interaction — triggered voiceovers and scene transitions' }],
+        },
+      ],
+    },
+    {
+      heading: 'Technical Development',
+      blocks: [
+        {
+          type: 'paragraphs',
+          items: [
+            'The project was developed using the Unity engine, with collaborative management via GitHub. XR functionalities were implemented using the XR Interaction Toolkit, and MR effects were built upon Meta Building Blocks.',
+            'To ensure an immersive experience, we designed a seamless transition from MR to VR by gradually adjusting Passthrough transparency and integrating a diffusion-effect shader, effectively minimizing any visual stutter during scene switching.',
+          ],
+        },
+        {
+          type: 'images',
+          items: [{ src: lpTechTransition, alt: 'MR to VR transition via passthrough transparency and diffusion shader' }],
+        },
+      ],
+    },
+    {
+      heading: 'Exhibition',
+      blocks: [
+        {
+          type: 'paragraphs',
+          items: [
+            'Exhibited at ARS ELECTRONICA 2025 (September 3\u20137, Postcity, Linz, Austria), the work received wide professional acclaim and engaged diverse audiences within the global art and technology community.',
+          ],
+        },
+        {
+          type: 'images',
+          items: [{ src: lpInstall1, alt: 'The physical installation at the exhibition' }],
+        },
+        {
+          type: 'images',
+          items: [{ src: lpInstall2, alt: 'Physical props of the installation' }],
+        },
+        {
+          type: 'images',
+          carousel: true,
+          perSlide: 2,
+          items: [
+            { src: lpExhibitP1, alt: 'Visitor experiencing the work in VR' },
+            { src: lpExhibitP2, alt: 'Visitor experiencing the work in VR' },
+            { src: lpExhibitP3, alt: 'Visitor interacting with the installation' },
+            { src: lpExhibit1, alt: 'Exhibition at Ars Electronica 2025' },
+            { src: lpExhibit2, alt: 'Exhibition at Ars Electronica 2025' },
+            { src: lpExhibit3, alt: 'Exhibition at Ars Electronica 2025' },
+            { src: lpExhibit4, alt: 'Exhibition at Ars Electronica 2025' },
+            { src: lpExhibit5, alt: 'Exhibition at Ars Electronica 2025' },
+            { src: lpExhibit6, alt: 'Exhibition at Ars Electronica 2025' },
+            { src: lpExhibit7, alt: 'Exhibition at Ars Electronica 2025' },
+            { src: lpExhibit8, alt: 'Exhibition at Ars Electronica 2025' },
+            { src: lpExhibit9, alt: 'Exhibition at Ars Electronica 2025' },
+            { src: lpExhibit10, alt: 'Exhibition at Ars Electronica 2025' },
+          ],
+        },
       ],
     },
   ],

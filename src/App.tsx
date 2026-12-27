@@ -7,6 +7,7 @@ import { SiteHeader } from '@/components/SiteHeader'
 import Work from '@/pages/Work'
 import About from '@/pages/About'
 import { PasswordGate } from '@/components/PasswordGate'
+import { sapCaseStudy, theLastPlayCaseStudy } from '@/data/content'
 import SapCaseStudy from '@/pages/SapCaseStudy'
 
 function ScrollToTop() {
@@ -32,10 +33,11 @@ export default function App() {
             path="/work/sap"
             element={
               <PasswordGate>
-                <SapCaseStudy />
+                <SapCaseStudy cs={sapCaseStudy} />
               </PasswordGate>
             }
           />
+          <Route path="/work/the-last-play" element={<SapCaseStudy cs={theLastPlayCaseStudy} />} />
           {/* Playground temporarily hidden — its route redirects to Work via the catch-all below */}
           <Route path="/about" element={<About />} />
           <Route path="*" element={<Navigate to="/" replace />} />
