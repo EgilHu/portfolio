@@ -110,7 +110,7 @@ export function IntroOverlay() {
       <div className="flex size-full items-center justify-center px-6">
         <div
           ref={textRef}
-          className="font-typewriter leading-[1.3] tracking-tight"
+          className="font-display leading-[1.3] tracking-tight"
           style={{
             fontSize: box?.fontSize,
             width: box?.width,

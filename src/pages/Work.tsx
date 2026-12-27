@@ -68,7 +68,7 @@ export default function Work() {
           <div className="lg:sticky lg:top-36">
             <h1
               id="hero-tagline"
-              className="text-balance font-typewriter text-3xl leading-[1.3] tracking-tight md:text-4xl"
+              className="text-balance font-display text-3xl leading-[1.3] tracking-tight md:text-4xl"
             >
               {profile.tagline}
             </h1>
