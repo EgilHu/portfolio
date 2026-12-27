@@ -2,9 +2,10 @@ import { Link } from 'react-router'
 import { MediaBlock } from '@/components/MediaBlock'
 import { positions, profile, statusMeta, works, type WorkItem } from '@/data/content'
 
-/** Projects that have a published case study page */
+/** Projects that link to a published case study page or an external site */
 const caseStudyLinks: Record<string, string> = {
   sap: '/work/sap',
+  'just-dance-party': 'https://jdm.qq.com/',
 }
 
 function WorkCard({ item }: { item: WorkItem }) {
@@ -50,12 +51,27 @@ function WorkCard({ item }: { item: WorkItem }) {
     </article>
   )
 
-  return href ? (
+  if (!href) return card
+
+  // External links open in a new tab; internal case studies use client-side routing
+  if (href.startsWith('http')) {
+    return (
+      <a
+        href={href}
+        target="_blank"
+        rel="noreferrer"
+        className="block cursor-pointer"
+        aria-label={`${item.title} official site`}
+      >
+        {card}
+      </a>
+    )
+  }
+
+  return (
     <Link to={href} className="block cursor-pointer" aria-label={`${item.title} case study`}>
       {card}
     </Link>
-  ) : (
-    card
   )
 }
 
@@ -101,7 +117,7 @@ export default function Work() {
           id="gallery"
           className="grid flex-1 scroll-mt-24 grid-cols-1 gap-x-5 gap-y-9 sm:grid-cols-2"
         >
-          {works.map((item) => (
+          {works.filter((item) => !item.hidden).map((item) => (
             <WorkCard key={item.id} item={item} />
           ))}
         </section>

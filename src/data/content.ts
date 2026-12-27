@@ -23,6 +23,9 @@ import scenarioCounting from '@/assets/sap/scenario-counting.png'
 import scenarioReceivingPallet from '@/assets/sap/scenario-receiving-pallet.png'
 import scenarioRestocking from '@/assets/sap/scenario-restocking.png'
 import scenarioCustomerService from '@/assets/sap/scenario-customer-service.png'
+import justDancePartyCover from '@/assets/works/just-dance-party.jpg'
+import stellarSynthesizerCover from '@/assets/works/stellar-synthesizer.jpg'
+import theLastPlayCover from '@/assets/works/the-last-play.jpg'
 
 export const profile = {
   name: 'Qingxi',
@@ -80,6 +83,8 @@ export interface WorkItem {
   tone: Tone
   /** Real cover image (the case study hero); falls back to the tonal placeholder */
   cover?: string
+  /** Temporarily hidden from the Work gallery (kept in data for later) */
+  hidden?: boolean
 }
 
 export const works: WorkItem[] = [
@@ -102,6 +107,7 @@ export const works: WorkItem[] = [
     status: 'released',
     summary: 'An interactive astronomy-education installation for the Shanghai Astronomy Museum.',
     tone: 'mist',
+    cover: stellarSynthesizerCover,
   },
   {
     id: 'just-dance-party',
@@ -111,6 +117,7 @@ export const works: WorkItem[] = [
     status: 'live',
     summary: 'A mobile dance-and-fitness party game, designed at Ubisoft.',
     tone: 'rose',
+    cover: justDancePartyCover,
   },
   {
     id: 'the-last-play',
@@ -119,6 +126,7 @@ export const works: WorkItem[] = [
     status: 'released',
     summary: 'An interactive narrative experience blending VR and MR.',
     tone: 'clay',
+    cover: theLastPlayCover,
   },
   {
     id: 'moodtips',
@@ -127,6 +135,7 @@ export const works: WorkItem[] = [
     status: 'released',
     summary: "A public interactive installation for Shanghai's Zhangjiang community.",
     tone: 'sand',
+    hidden: true,
   },
   {
     id: 'the-hive-sanctuary',
@@ -136,6 +145,7 @@ export const works: WorkItem[] = [
     status: 'released',
     summary: 'An immersive theatre experience staged in a real-world venue.',
     tone: 'olive',
+    hidden: true,
   },
 ]
 
