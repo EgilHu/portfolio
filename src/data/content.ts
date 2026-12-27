@@ -26,6 +26,8 @@ import scenarioCustomerService from '@/assets/sap/scenario-customer-service.png'
 import justDancePartyCover from '@/assets/works/just-dance-party.jpg'
 import stellarSynthesizerCover from '@/assets/works/stellar-synthesizer.jpg'
 import theLastPlayCover from '@/assets/works/the-last-play.jpg'
+import moodtipsCover from '@/assets/works/moodtips.jpg'
+import theHiveSanctuaryCover from '@/assets/works/the-hive-sanctuary.jpg'
 import lpHero from '@/assets/lastplay/hero.jpg'
 import lpInspiration from '@/assets/lastplay/inspiration.jpg'
 import lpCaseRef from '@/assets/lastplay/case-ref.png'
@@ -169,7 +171,7 @@ export const works: WorkItem[] = [
     status: 'released',
     summary: "A public interactive installation for Shanghai's Zhangjiang community.",
     tone: 'sand',
-    hidden: true,
+    cover: moodtipsCover,
   },
   {
     id: 'the-hive-sanctuary',
@@ -179,7 +181,7 @@ export const works: WorkItem[] = [
     status: 'released',
     summary: 'An immersive theatre experience staged in a real-world venue.',
     tone: 'olive',
-    hidden: true,
+    cover: theHiveSanctuaryCover,
   },
 ]
 

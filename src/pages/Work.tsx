@@ -6,7 +6,11 @@ import { positions, profile, statusMeta, works, type WorkItem } from '@/data/con
 const caseStudyLinks: Record<string, string> = {
   sap: '/work/sap',
   'just-dance-party': 'https://jdm.qq.com/',
-  'the-last-play': '/work/the-last-play',
+  // Case study pages temporarily replaced by PDF decks (backup tag: backup-full-casestudy)
+  'stellar-synthesizer': `${import.meta.env.BASE_URL}pdf/stellar-synthesizer.pdf`,
+  'the-last-play': `${import.meta.env.BASE_URL}pdf/the-last-play.pdf`,
+  moodtips: `${import.meta.env.BASE_URL}pdf/moodtips.pdf`,
+  'the-hive-sanctuary': `${import.meta.env.BASE_URL}pdf/the-hive-sanctuary.pdf`,
 }
 
 function WorkCard({ item }: { item: WorkItem }) {
@@ -54,15 +58,16 @@ function WorkCard({ item }: { item: WorkItem }) {
 
   if (!href) return card
 
-  // External links open in a new tab; internal case studies use client-side routing
-  if (href.startsWith('http')) {
+  // Only case study routes use client-side routing; external sites and PDF
+  // decks open in a new tab
+  if (!href.startsWith('/work/')) {
     return (
       <a
         href={href}
         target="_blank"
         rel="noreferrer"
         className="block cursor-pointer"
-        aria-label={`${item.title} official site`}
+        aria-label={`${item.title} — opens in a new tab`}
       >
         {card}
       </a>

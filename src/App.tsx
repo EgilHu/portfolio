@@ -1,13 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router'
-import { ChatDock } from '@/components/ChatDock'
 import { IntroOverlay } from '@/components/IntroOverlay'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
 import Work from '@/pages/Work'
 import About from '@/pages/About'
 import { PasswordGate } from '@/components/PasswordGate'
-import { sapCaseStudy, theLastPlayCaseStudy } from '@/data/content'
+import { sapCaseStudy } from '@/data/content'
 import SapCaseStudy from '@/pages/SapCaseStudy'
 
 function ScrollToTop() {
@@ -19,7 +18,6 @@ function ScrollToTop() {
 }
 
 export default function App() {
-  const [chatOpen, setChatOpen] = useState(false)
   const location = useLocation()
 
   return (
@@ -37,7 +35,10 @@ export default function App() {
               </PasswordGate>
             }
           />
-          <Route path="/work/the-last-play" element={<SapCaseStudy cs={theLastPlayCaseStudy} />} />
+          {/* THE LAST PLAY case study temporarily hidden — card opens the PDF deck instead.
+              To restore: uncomment this route and repoint caseStudyLinks in Work.tsx.
+              (full page preserved in git tag backup-full-casestudy) */}
+          {/* <Route path="/work/the-last-play" element={<SapCaseStudy cs={theLastPlayCaseStudy} />} /> */}
           {/* Playground temporarily hidden — its route redirects to Work via the catch-all below */}
           <Route path="/about" element={<About />} />
           <Route path="*" element={<Navigate to="/" replace />} />
@@ -45,7 +46,7 @@ export default function App() {
       </main>
       <SiteFooter />
       {location.pathname === '/' && <IntroOverlay />}
-      <ChatDock open={chatOpen} onOpenChange={setChatOpen} />
+      {/* AI chat assistant temporarily hidden — ChatDock kept for later re-enable */}
     </div>
   )
 }

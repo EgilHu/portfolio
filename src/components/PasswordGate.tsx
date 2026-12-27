@@ -1,6 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 
-const PASSWORD = '000000'
+const PASSWORD = 'SAPx1226'
 const STORAGE_KEY = 'store-ai-unlocked'
 
 export function PasswordGate({ children }: { children: ReactNode }) {
@@ -38,7 +38,6 @@ export function PasswordGate({ children }: { children: ReactNode }) {
         <form onSubmit={handleSubmit} className="mt-8">
           <input
             type="password"
-            inputMode="numeric"
             autoFocus
             value={value}
             onChange={(e) => {

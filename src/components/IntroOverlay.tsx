@@ -5,7 +5,7 @@ const TYPE_MS = 55 // per character
 const HOLD_MS = 3500 // pause after the line is fully typed
 const MOVE_MS = 1100 // flight to the Work page sidebar
 const FADE_MS = 450
-const ZOOM = 1.6 // how much larger the intro line starts vs. its final size
+const ZOOM = 1.12 // how much larger the intro line starts vs. its final size (70% of the original 1.6)
 
 /**
  * Opening sequence for the Work page: the tagline types itself out

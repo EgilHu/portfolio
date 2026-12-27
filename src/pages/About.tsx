@@ -12,8 +12,8 @@ export default function About() {
           About
         </h1>
 
-        <div className="mt-12 flex flex-col items-center gap-10 md:flex-row md:items-center md:gap-16">
-          <div className="max-w-3xl flex-1">
+        <div className="mt-12 flex flex-col items-center gap-10 md:flex-row md:items-center md:justify-between md:gap-16">
+          <div className="flex-1">
             <div className="space-y-5 border-l-2 border-border pl-6 text-lg leading-relaxed text-foreground">
               {bio.map((paragraph) => (
                 <p key={paragraph.slice(0, 24)}>{paragraph}</p>
