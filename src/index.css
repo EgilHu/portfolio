@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Special+Elite&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm editorial atelier palette */
+    --background: 0 0% 100%;
+    --foreground: 26 16% 13%;
+    --card: 40 40% 98%;
+    --card-foreground: 26 16% 13%;
+    --popover: 40 40% 98%;
+    --popover-foreground: 26 16% 13%;
+    --primary: 26 16% 13%;
+    --primary-foreground: 40 36% 97%;
+    --secondary: 38 26% 91%;
+    --secondary-foreground: 26 16% 13%;
+    --muted: 38 24% 90%;
+    --muted-foreground: 28 9% 42%;
+    --accent: 15 58% 44%;
+    --accent-foreground: 40 40% 97%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 40 40% 97%;
+    --border: 32 18% 84%;
+    --input: 32 18% 80%;
+    --ring: 15 58% 44%;
+    --radius: 0.375rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: 'ss01' on;
+  }
+  ::selection {
+    background: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
+  }
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+  .font-typewriter {
+    font-family: 'Special Elite', 'Courier New', Courier, monospace;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Intro overlay: blinking typewriter caret */
+@keyframes intro-caret-blink {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0;
+  }
+}
+.intro-caret {
+  animation: intro-caret-blink 0.9s steps(1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-caret {
+    animation: none;
+  }
+}
+
+/* Persona detail panel: gentle rise on switch */
+@keyframes persona-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.persona-panel {
+  animation: persona-in 240ms ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .persona-panel {
+    animation: none;
+  }
+}
+
+/* Route transition: subtle rise, degrades gracefully */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.page-enter {
+  animation: page-in 260ms ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-enter {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
